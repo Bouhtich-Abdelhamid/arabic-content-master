@@ -10,7 +10,7 @@ description: >-
   Arabic plurals, proofreading, and fact or claim verification.
 license: CC-BY-NC-4.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Arabic Content Master
@@ -43,6 +43,8 @@ metadata:
 | صوت علامة أو دليل أسلوب | STYLE | [Arabic language](references/arabic-language.md) و[Marketing](references/marketing.md) |
 
 ادمج المسارات عند الحاجة: صفحة هبوط للبحث تجمع MARKETING وWEB، وفيديو تعليمي يجمع EDUCATIONAL وVIDEO. اجعل هدف المهمة يحكم البنية، والوسيط يحكم طريقة العرض. عند تدقيق ادعاء أو صياغته، راجع [Verification](references/quality-verification.md). عند تداخل RTL والإتاحة مع أي مسار، راجع [Accessibility](references/accessibility-localization.md). اقرأ المراجع المعنية فقط.
+
+للمقارنة بين صياغتين أو شرح ما ينبغي فعله وتجنّبه، اقرأ الجزء المناسب من [افعل وتجنّب](references/do-and-dont.md). إذا طُلبت أمثلة الدليل الأصلية أو احتجت إلى سياق قاعدة فيه، افتح الصفحة المعنية من [مكتبة الأمثلة](references/source-examples/README.md). أمثلة المصادر تخص سياقاتها. طبّق منها ما يلائم وظيفة الواجهة والحقائق والأسلوب المعتمد في المشروع.
 
 إذا تعذّر الوصول إلى مرجع، تابع بما تؤيده القواعد هنا والمصادر المتاحة. لا تنسب قاعدة إلى ملف لم تقرأه أو تدّعِ تحققاً خارجياً لم يحدث. أفصح عن أثر النقص إذا كان مؤثراً في المخرج.
 

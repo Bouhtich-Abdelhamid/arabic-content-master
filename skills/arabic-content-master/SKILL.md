@@ -1,9 +1,14 @@
 ---
 name: arabic-content-master
 description: >-
-  Write, edit, localize, and audit Arabic digital content. Use for Arabic UX
-  microcopy, websites and SEO, marketing and e-commerce, social posts, video
-  scripts, educational content, brand style guides, or factual review.
+  Write, edit, localize, and audit Arabic digital content in Modern Standard
+  Arabic by default, or in a requested dialect such as Moroccan Darija. Use for
+  Arabic UX microcopy and error states, web pages and SEO titles and
+  descriptions, marketing, landing pages and e-commerce product copy, social
+  posts, video scripts and captions, educational content, brand voice and
+  style guides, translation and localization, RTL and mixed-direction text,
+  Arabic plurals, proofreading, and fact or claim verification.
+license: CC-BY-NC-4.0
 metadata:
   version: "1.1.0"
 ---

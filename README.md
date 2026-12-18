@@ -15,9 +15,14 @@
   <a href="skills/arabic-content-master/examples/acceptance-tests.md">Acceptance cases</a>
 </p>
 
-Arabic Content Master is a Markdown-only [Agent Skill](https://agentskills.io/specification) for Arabic UX copy, localization, e-commerce, SEO, and editorial review. It defaults to Modern Standard Arabic and follows the brief when you ask for a specific dialect, such as Moroccan Darija. The skill has no scripts or runtime dependencies.
+Arabic Content Master is a set of Markdown-only [Agent Skills](https://agentskills.io/specification) for Arabic UX copy, translation, e-commerce, SEO, and editorial review. Both skills default to Modern Standard Arabic and follow the brief when you ask for a specific dialect, such as Moroccan Darija. The skills have no scripts or runtime dependencies.
 
-One skill folder, [`skills/arabic-content-master/`](skills/arabic-content-master/), is the single source of truth. Claude Code, Codex, and other clients all load the same `SKILL.md`, references, and examples. Only the installation differs.
+| Skill | Use it for |
+| --- | --- |
+| [Arabic Content Master](skills/arabic-content-master/SKILL.md) | Writing, editing, and adapting Arabic digital content for interfaces, the web, marketing, and social media |
+| [Arabic Translation Rules](skills/arabic-translation-rules/SKILL.md) | Translating into Arabic or comparing a translation with its source, including terminology, offers, document references, and placeholders |
+
+Each folder under [`skills/`](skills/) is self-contained. The Claude Code plugin bundles both. You can install either folder on its own in clients that read Agent Skills.
 
 ## Try it
 
@@ -72,7 +77,7 @@ claude plugin install arabic-content-master@arabic-content-master               
 claude plugin install arabic-content-master@arabic-content-master --scope project  # share with a project
 ```
 
-Claude Code namespaces plugin skills, so the explicit command is `/arabic-content-master:arabic-content-master`. Claude also loads the skill on its own when a request matches its description.
+Claude Code namespaces plugin skills. Use `/arabic-content-master:arabic-content-master` for content and `/arabic-content-master:arabic-translation-rules` for translation. Claude can also load a skill when a request matches its description.
 
 **Standalone skill (no plugin).** To copy only the skill folder into `~/.claude/skills/` or a project's `.claude/skills/`, use the [install scripts](#install-scripts) with `--agent claude` (`-Agent claude` on Windows). The command is then `/arabic-content-master`. Do not install both the plugin and the standalone copy, or Claude Code lists the skill twice.
 
@@ -110,6 +115,10 @@ $skill-installer install https://github.com/mmouahidi/arabic-content-master/tree
 
 Restart Codex if the skill does not appear. Invoke it explicitly with `$arabic-content-master` or through `/skills`, or let Codex pick it when a task matches the description. For a project install, commit `.agents/skills/arabic-content-master/` so your team gets the skill too.
 
+### Install Arabic Translation Rules on its own
+
+Copy [`skills/arabic-translation-rules/`](skills/arabic-translation-rules/) into `.agents/skills/` for Codex or `.claude/skills/` for standalone Claude Code, using the same project or user locations described above. Invoke `$arabic-translation-rules` in Codex or `/arabic-translation-rules` in standalone Claude Code. For Gemini CLI, use `gemini skills install https://github.com/mmouahidi/arabic-content-master.git --path skills/arabic-translation-rules`. See the [translation acceptance cases](skills/arabic-translation-rules/examples/acceptance-tests.md) for sample requests.
+
 ## Other clients
 
 | Client | Setup |
@@ -120,7 +129,7 @@ Restart Codex if the skill does not appear. Invoke it explicitly with `$arabic-c
 
 ## Install scripts
 
-[`scripts/install.sh`](scripts/install.sh) (macOS, Linux, Git Bash) and [`scripts/install.ps1`](scripts/install.ps1) (Windows PowerShell 5.1 and PowerShell 7) copy the skill folder for Codex or Claude Code.
+[`scripts/install.sh`](scripts/install.sh) (macOS, Linux, Git Bash) and [`scripts/install.ps1`](scripts/install.ps1) (Windows PowerShell 5.1 and PowerShell 7) copy the `arabic-content-master` skill folder for Codex or Claude Code.
 
 | Option (Bash / PowerShell) | Values | Default |
 | --- | --- | --- |
@@ -154,26 +163,25 @@ The scripts:
 ## Repository layout
 
 ```text
-skills/arabic-content-master/         The skill: the only place to edit skill content
-├── SKILL.md
-├── references/                       Guides SKILL.md loads on demand
-└── examples/acceptance-tests.md      Manual acceptance cases
+skills/                               Canonical skill folders
+├── arabic-content-master/            Digital content, channel guides, and acceptance cases
+└── arabic-translation-rules/         Translation workflow and acceptance cases
 .claude-plugin/marketplace.json       Claude Code marketplace catalog
 plugins/arabic-content-master/        Claude Code plugin
 ├── .claude-plugin/plugin.json
-└── skills/arabic-content-master/     Generated copy of the skill (do not edit)
+└── skills/                           Generated copy of the skill folders
 scripts/
 ├── install.sh, install.ps1           Codex and Claude Code skill installers
 └── check.py                          Validation and plugin sync
 ```
 
-A plugin installed from a Git marketplace can only use files inside its own folder, and Git symlinks are unreliable on Windows. The plugin therefore ships a copy of the skill that `scripts/check.py --sync` generates from the canonical folder, and `scripts/check.py` fails when the copy drifts.
+A plugin installed from a Git marketplace can only use files inside its own folder, and Git symlinks are unreliable on Windows. The plugin ships a copy of `skills/` generated by `scripts/check.py --sync`. Validation fails when the copy drifts.
 
 ## Contributing
 
-1. Edit files only in `skills/arabic-content-master/`. Never edit `plugins/arabic-content-master/skills/` by hand.
+1. Edit the canonical skill files in `skills/`. Refresh the plugin copy using the sync command below.
 2. Run `python scripts/check.py --sync` (Python 3.8+, no packages needed). It refreshes the plugin copy, then checks the frontmatter against the Agent Skills spec, every relative link, the plugin manifests, and the copy.
-3. For changes to skill behavior, run the relevant [acceptance cases](skills/arabic-content-master/examples/acceptance-tests.md) in a fresh session and compare the output with the expected behavior.
+3. For changes to skill behavior, run the relevant [content cases](skills/arabic-content-master/examples/acceptance-tests.md) or [translation cases](skills/arabic-translation-rules/examples/acceptance-tests.md) in a fresh session and compare the output with the expected behavior.
 4. For a release, raise `version` in both `.claude-plugin/marketplace.json` and `plugins/arabic-content-master/.claude-plugin/plugin.json`. Claude Code only delivers an update when the version changes. Update `metadata.version` in `SKILL.md` when the skill content changes.
 5. Optional checks: `claude plugin validate .` and `claude plugin validate ./plugins/arabic-content-master` (Claude Code), and `skills-ref validate skills/arabic-content-master` ([Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref); on Windows set `PYTHONUTF8=1` first).
 

@@ -5,10 +5,10 @@ Usage:
     python scripts/check.py          # validate only; exit 1 on any problem
     python scripts/check.py --sync   # refresh the plugin copy, then validate
 
-The canonical skill lives in skills/arabic-content-master/. The Claude Code
-plugin ships a generated copy in plugins/arabic-content-master/skills/,
+The canonical skills live in skills/. The Claude Code plugin ships a
+generated copy in plugins/arabic-content-master/skills/,
 because a git-hosted plugin can only use files inside its own directory.
-Edit the canonical skill only, then run --sync. Python 3.8+, stdlib only.
+Edit the canonical skills only, then run --sync. Python 3.8+, stdlib only.
 """
 import filecmp
 import json
@@ -19,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "arabic-content-master"
-SKILL = ROOT / "skills" / NAME
+SKILLS = ROOT / "skills"
 PLUGIN = ROOT / "plugins" / NAME
-PLUGIN_SKILL = PLUGIN / "skills" / NAME
+PLUGIN_SKILLS = PLUGIN / "skills"
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
@@ -65,23 +65,27 @@ def frontmatter(text):
 
 
 def check_skill(skill_dir):
-    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    entrypoint = skill_dir / "SKILL.md"
+    label = entrypoint.relative_to(ROOT)
+    if not entrypoint.is_file():
+        return fail(f"{label}: missing skill entrypoint")
+    text = entrypoint.read_text(encoding="utf-8")
     try:
         meta, body = frontmatter(text)
     except ValueError as e:
-        return fail(str(e))
+        return fail(f"{label}: {e}")
     for key in set(meta) - SPEC_KEYS:
-        fail(f"SKILL.md: frontmatter key '{key}' is not in the Agent Skills spec")
+        fail(f"{label}: frontmatter key '{key}' is not in the Agent Skills spec")
     name = meta.get("name", "")
     if not (re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) and len(name) <= 64):
-        fail(f"SKILL.md: invalid name '{name}'")
+        fail(f"{label}: invalid name '{name}'")
     if name != skill_dir.name:
-        fail(f"SKILL.md: name '{name}' does not match directory '{skill_dir.name}'")
+        fail(f"{label}: name '{name}' does not match directory '{skill_dir.name}'")
     desc = meta.get("description", "")
     if not 1 <= len(desc) <= 1024:
-        fail(f"SKILL.md: description length {len(desc)} is outside 1-1024")
+        fail(f"{label}: description length {len(desc)} is outside 1-1024")
     if len(body) >= 500:
-        fail(f"SKILL.md: body has {len(body)} lines; the spec recommends under 500")
+        fail(f"{label}: body has {len(body)} lines; the spec recommends under 500")
     for md in skill_dir.rglob("*.md"):
         for target in LINK.findall(md.read_text(encoding="utf-8")):
             if re.match(r"[a-z]+:|#", target):
@@ -121,14 +125,20 @@ def same_tree(a, b):
 
 
 def main():
-    if "--sync" in sys.argv:
-        shutil.rmtree(PLUGIN_SKILL, ignore_errors=True)
-        shutil.copytree(SKILL, PLUGIN_SKILL)
-        print(f"Synced {SKILL.relative_to(ROOT)} -> {PLUGIN_SKILL.relative_to(ROOT)}")
-    check_skill(SKILL)
+    if not (SKILLS / NAME).is_dir():
+        fail(f"skills/{NAME}: missing default skill")
+    if SKILLS.is_dir():
+        for skill_dir in sorted(SKILLS.iterdir()):
+            if skill_dir.is_dir():
+                check_skill(skill_dir)
     check_manifests()
-    if not PLUGIN_SKILL.is_dir() or not same_tree(SKILL, PLUGIN_SKILL):
-        fail(f"{PLUGIN_SKILL.relative_to(ROOT)} is out of date; run: python scripts/check.py --sync")
+    if "--sync" in sys.argv and not problems:
+        if PLUGIN_SKILLS.exists():
+            shutil.rmtree(PLUGIN_SKILLS)
+        shutil.copytree(SKILLS, PLUGIN_SKILLS)
+        print(f"Synced {SKILLS.relative_to(ROOT)} -> {PLUGIN_SKILLS.relative_to(ROOT)}")
+    if SKILLS.is_dir() and (not PLUGIN_SKILLS.is_dir() or not same_tree(SKILLS, PLUGIN_SKILLS)):
+        fail(f"{PLUGIN_SKILLS.relative_to(ROOT)} is out of date; run: python scripts/check.py --sync")
     for p in problems:
         print(f"FAIL  {p}")
     print("OK" if not problems else f"{len(problems)} problem(s)")

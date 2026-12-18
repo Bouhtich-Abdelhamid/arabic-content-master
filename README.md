@@ -37,8 +37,8 @@ The message keeps the payment status uncertain and gives customers one concrete 
 | Guide | Use it for |
 | --- | --- |
 | [UX microcopy](skills/arabic-content-master/references/ux-microcopy.md) | Buttons, forms, payment states, errors, empty states, and notifications |
-| [Arabic language](skills/arabic-content-master/references/arabic-language.md) | Register, dialect, terminology, punctuation, number formats, and editorial style |
-| [Accessibility and localization](skills/arabic-content-master/references/accessibility-localization.md) | RTL, mixed-direction text, plurals, and accessible content |
+| [Arabic language](skills/arabic-content-master/references/arabic-language.md) | Register, dialect, glossary decisions, dates, numbers, and editorial style |
+| [Accessibility and localization](skills/arabic-content-master/references/accessibility-localization.md) | RTL, plurals, alt text, accessible names, and form labels and errors |
 | [Web and SEO](skills/arabic-content-master/references/web-seo.md) | Page copy, headings, title tags, and meta descriptions |
 | [Marketing](skills/arabic-content-master/references/marketing.md) | Landing pages, offers, e-commerce product copy, and claims tied to evidence |
 | [Social and video](skills/arabic-content-master/references/social-video.md) | Posts, scripts, on-screen text, captions, educational content, and narratives |

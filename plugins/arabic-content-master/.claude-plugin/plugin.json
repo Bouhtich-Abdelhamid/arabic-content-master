@@ -1,0 +1,13 @@
+{
+  "name": "arabic-content-master",
+  "version": "1.0.0",
+  "description": "Write, edit, localize, and audit Arabic digital content: UX microcopy, web and SEO, marketing and e-commerce, social and video, localization, and editorial review.",
+  "author": {
+    "name": "mmouahidi",
+    "url": "https://github.com/mmouahidi"
+  },
+  "homepage": "https://github.com/mmouahidi/arabic-content-master",
+  "repository": "https://github.com/mmouahidi/arabic-content-master",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["arabic", "localization", "copywriting", "ux-writing", "seo", "rtl", "darija"]
+}

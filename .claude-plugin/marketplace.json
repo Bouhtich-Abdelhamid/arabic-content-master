@@ -1,0 +1,18 @@
+{
+  "name": "arabic-content-master",
+  "description": "Arabic Content Master: an Agent Skill for writing, editing, localizing, and auditing Arabic digital content.",
+  "owner": {
+    "name": "mmouahidi",
+    "url": "https://github.com/mmouahidi"
+  },
+  "plugins": [
+    {
+      "name": "arabic-content-master",
+      "source": "./plugins/arabic-content-master",
+      "description": "Write, edit, localize, and audit Arabic digital content: UX microcopy, web and SEO, marketing and e-commerce, social and video, localization, and editorial review.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": ["arabic", "localization", "copywriting", "ux-writing", "seo", "rtl"]
+    }
+  ]
+}

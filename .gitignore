@@ -1,0 +1,18 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local agent configuration
+.claude/settings.local.json
+.codex/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Release builds
+dist/
+*.zip

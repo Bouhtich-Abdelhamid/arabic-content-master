@@ -48,8 +48,12 @@ The message keeps the payment status uncertain and gives customers one concrete 
 | [Marketing](skills/arabic-content-master/references/marketing.md) | Landing pages, offers, e-commerce product copy, and claims tied to evidence |
 | [Social and video](skills/arabic-content-master/references/social-video.md) | Posts, scripts, on-screen text, captions, educational content, and narratives |
 | [Quality and verification](skills/arabic-content-master/references/quality-verification.md) | Source attribution, conflicting facts, and editorial QA |
+| [Arabic do-and-don’t examples](skills/arabic-content-master/references/do-and-dont.md) | Paired Arabic examples for interface writing, localization, editorial review, web content, and marketing |
+| [Source example library](skills/arabic-content-master/references/source-examples/README.md) | Five complete Arabic Content Style Guide chapters with all 72 marked example groups and the original glossary |
 
 [`SKILL.md`](skills/arabic-content-master/SKILL.md) routes each request to the relevant guides and defines seven quality gates covering facts, fidelity, language, consistency, fit, accessibility, and final review.
+
+The five reproduced chapters carry their [upstream MIT notice](skills/arabic-content-master/references/source-examples/LICENSE.md). The [source coverage index](skills/arabic-content-master/references/source-examples/coverage.md) identifies what the skill adapted from the other supplied references.
 
 ## Supported agents
 
